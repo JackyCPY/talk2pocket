@@ -5,7 +5,7 @@
 
 Speak or type to an agent that already has authorised access to your Windows PC. Talk2Pocket can send a narrowly scoped request over your private Tailscale network to your Android companion, without keeping a USB cable connected or exposing a public control port.
 
-**Status:** v0.6 preview, not a production-ready release. Earlier builds worked on Samsung Fold / Windows 11, including a disconnected USB test and a recent-apps clearance test. This rebranded build needs fresh real-device acceptance testing. Compatibility with other devices and Android versions is not guaranteed.
+**Status:** v0.6.0-beta public experimental preview, not a production-ready release. Earlier builds worked on Samsung Fold / Windows 11, including a disconnected USB test and a recent-apps clearance test. This rebranded build needs fresh real-device acceptance testing. Compatibility with other devices and Android versions is not guaranteed.
 
 [繁體中文介紹](README.zh-HK.md) · [Agent skill](SKILL.md) · [Install & pair (English)](references/setup-en.md) · [安裝及配對（中文）](references/setup.md) · [Security](SECURITY.md)
 
@@ -34,7 +34,7 @@ The phone owner explicitly enables standby. Each requested operation opens an au
 
 ## Quick start
 1. Install Tailscale on your own Windows PC and Android phone; sign in to your own private tailnet.
-2. Download the companion APK from this project's release assets when an approved release is available, or build it from source. In this preview the signed APK is under `assets/apk/`. Review and verify its hash and signing certificate.
+2. Download the companion APK from this project's [Releases](../../releases), or build it from source. In this preview the signed APK is under `assets/apk/`. Review and verify its hash and signing certificate.
 3. Install Python and dependencies on Windows. Copy the broker source to a private runtime directory. Run `python paired_bridge.py gui` there and pair once, locally on your phone. Never paste pairing secrets into an AI chat.
 4. Enable visible standby on the phone. On the authorised Windows PC, run for an explicit user request:
 ```powershell
@@ -48,7 +48,10 @@ For an agent, provide the entire `SKILL.md` and reference folder, not your runti
 ## Reproducibility and trust
 Source is in `assets/phone-companion/`. Python tests cover authentication, expiry, replay rejection, allowed commands, revocation, private-network selection and short broker lifecycle. Pure Java tests cover trip and standby safety gates. Build and acceptance instructions are in the references. Please report device/OS and reproducible steps without logs containing secrets or personal destinations.
 
+## License
+MIT. See [LICENSE](LICENSE). Third-party services and packages remain subject to their respective terms.
+
 ## Support this project
 The goal is to keep the core free and open source. If this helps you, star the repository, report bugs, improve documentation, or contribute code. Voluntary GitHub sponsorship is planned, pending maintainer enrolment; paid setup assistance is an optional future offering. No subscription is required by the bridge, although third-party services have their own terms and availability. No funds are collected by this preview.
 
-**Before any public release:** verify fresh installation and pairing, unplugged and cellular operation, lock/unlock gating, explicit stop and revocation, and ordinary recent-app clearance. Only publish after the maintainer approves licensing and the acceptance checklist.
+**Before a stable release:** verify fresh installation and pairing, unplugged and cellular operation, lock/unlock gating, explicit stop and revocation, and ordinary recent-app clearance. The MIT-licensed beta is available for community testing; a stable release must satisfy the acceptance checklist.
