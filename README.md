@@ -5,7 +5,7 @@
 
 Speak or type to an agent that already has authorised access to your Windows PC. Talk2Pocket can send a narrowly scoped request over your private Tailscale network to your Android companion, without keeping a USB cable connected or exposing a public control port.
 
-**Status:** v0.6.0-beta public experimental preview, not a production-ready release. Earlier builds worked on Samsung Fold / Windows 11, including a disconnected USB test and a recent-apps clearance test. This rebranded build needs fresh real-device acceptance testing. Compatibility with other devices and Android versions is not guaranteed.
+**Status:** v0.7.0-beta public experimental preview, not a production-ready release. The private v0.7 build was tested on a Samsung Fold / Windows 11: calculator, all four settings pages, Parked launch, and media volume change and restoration. Earlier builds passed USB-disconnected and recent-apps clearance tests. The public rebranded APK needs fresh real-device acceptance testing. Media playback and actual parking detection remain unverified. Compatibility with other devices and Android versions is not guaranteed.
 
 [繁體中文介紹](README.zh-HK.md) · [Agent skill](SKILL.md) · [Install & pair (English)](references/setup-en.md) · [安裝及配對（中文）](references/setup.md) · [Security](SECURITY.md)
 
@@ -16,8 +16,12 @@ Speak or type to an agent that already has authorised access to your Windows PC.
 | “Take me to the museum.” | Opens a Google Maps route preview to the verified destination. |
 | “Open the calculator.” | Opens one of the explicitly allowed Android applications. |
 | “Open the dialler for this number.” | Opens the dialler; never places a call itself. |
+| Open Wi-Fi, Bluetooth, sound or display settings | Opens the fixed page, does not modify permissions. |
+| Set media volume to 40% | Sets media volume to closest available device step. |
+| Pause, play, next, previous | Sends a media key to the active session; playback outcome is not guaranteed. |
+| Open Parked | Launches the independently installed [Parked](https://f-droid.org/packages/com.bartixxx.parked/) app; no parking data is read by Talk2Pocket. |
 
-Apps: Maps, ChatGPT, calculator, clock or camera, subject to the phone's available packages. No screen reading, arbitrary taps, arbitrary commands, calls, messages, background microphone, banking, or payment operations.
+Apps: Maps, ChatGPT, calculator, clock, camera or Parked, subject to the phone's available packages. No screen reading, arbitrary taps, arbitrary commands, calls, messages, background microphone, banking, or payment operations.
 
 ## How it works
 
@@ -40,6 +44,10 @@ The phone owner explicitly enables standby. Each requested operation opens an au
 ```powershell
 python paired_bridge.py send-standby navigate "British Museum, London"
 python paired_bridge.py send-standby open calculator
+python paired_bridge.py send-standby settings wifi
+python paired_bridge.py send-standby volume 40
+python paired_bridge.py send-standby media pause
+python paired_bridge.py send-standby open parked
 ```
 5. Confirm the requested screen appears. A dispatch acknowledgement is not a visual confirmation. Stop standby using the notification whenever desired.
 

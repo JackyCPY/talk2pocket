@@ -47,6 +47,7 @@ public final class MainActivity extends Activity {
     private final ExecutorService network=Executors.newSingleThreadExecutor();
     static final Map<String,String[]> APPS=new HashMap<>();
     static {
+        APPS.put("parked",new String[]{"com.bartixxx.parked"});
         APPS.put("maps",new String[]{"com.google.android.apps.maps"});
         APPS.put("chatgpt",new String[]{"com.openai.chatgpt"});
         APPS.put("calculator",new String[]{"com.sec.android.app.popupcalculator","com.google.android.calculator"});
@@ -108,6 +109,7 @@ public final class MainActivity extends Activity {
             case "計數機":case "計算機":case "calculator":return "calculator";
             case "時鐘":case "鬧鐘":case "clock":return "clock";
             case "相機":case "camera":return "camera";
+            case "parked":case "泊車":return "parked";
             default:return "";
         }
     }
@@ -137,6 +139,8 @@ public final class MainActivity extends Activity {
                 Intent i=null;for(String p:APPS.get(arg)){i=getPackageManager().getLaunchIntentForPackage(p);if(i!=null)break;}
                 if(i==null){status.setText("未搵到指定 App。");return false;}startActivity(i);status.setText("已打開 "+arg+"。");
             }else if("dial".equals(action)){startActivity(new Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",arg,null)));status.setText("已打開撥號器；未打電話。");}
+            else if("settings".equals(action)){startActivity(DailyControls.settings(arg));status.setText("已開啟指定設定頁；未自動更改系統權限。");}
+            else if("volume".equals(action)||"media".equals(action)){boolean ok=DailyControls.apply(this,action,arg);status.setText(ok?"已接受日常控制指令。":"未能執行。");return ok;}
             return true;
         }catch(ActivityNotFoundException|SecurityException ex){status.setText("Android 未能開啟指定功能。");return false;}
     }

@@ -17,6 +17,10 @@ class BrokerTests(unittest.TestCase):
         self.assertTrue(valid("dial","+441234567890"))
         self.assertFalse(valid("dial","*123#"))
         self.assertFalse(valid("shell","anything"))
+        for a,b in [("open","parked"),("settings","wifi"),("settings","bluetooth"),("volume","0"),("volume","50"),("volume","100"),("media","pause")]:
+            self.assertTrue(valid(a,b))
+        for a,b in [("settings","security"),("settings","permissions"),("settings","com.bank"),("volume","101"),("volume","-1"),("volume","01"),("media","record"),("open","com.android.settings")]:
+            self.assertFalse(valid(a,b))
     def test_one_time(self):
         x=Broker("token");p=cmd()
         self.assertEqual(x.enqueue(p)[0],200)

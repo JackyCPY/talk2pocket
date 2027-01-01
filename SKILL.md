@@ -1,6 +1,6 @@
 ---
 name: android-private-phone-bridge
-description: Set up, reproduce, or troubleshoot a consent-based Android phone assistant controlled by a user's own connected Windows agent, using an authenticated Tailscale bridge, Google Maps route previews and a limited app allowlist. Includes the reusable v0.6 source, setup, pairing and validation.
+description: Set up, reproduce, or troubleshoot a consent-based Android phone assistant controlled by a user's own connected Windows agent, using an authenticated Tailscale bridge, Google Maps route previews and a limited app allowlist. Includes the reusable v0.7 source, setup, pairing and validation.
 ---
 
 # Android 私人手機橋接 Skill
@@ -11,7 +11,7 @@ description: Set up, reproduce, or troubleshoot a consent-based Android phone as
 ## 先判斷
 - 擁有人親自確認手機、電腦及私人網絡所有權；只在其明確授權下安裝、配對、執行、改設定。不可使用他人配對資料。
 - 已有相同裝置的部署時先讀其進度，保留原 APK 簽署身分及配對，勿直接重裝分享版。
-- 新部署讀 [安裝與配對](references/setup.md)，以 `assets/phone-companion/` 的 v0.6 可重建原始碼為準。每位使用者自行下載官方 ChatGPT（如用 Dot）、Tailscale、Android SDK；伴侶是自建 APK，不是商店第三方 App。
+- 新部署讀 [安裝與配對](references/setup.md)，以 `assets/phone-companion/` 的 v0.7 可重建原始碼為準。每位使用者自行下載官方 ChatGPT（如用 Dot）、Tailscale、Android SDK；伴侶是自建 APK，不是商店第三方 App。
 - 要開啟手機功能讀 [日常使用與驗收](references/operations.md)。要擴充、研究雲端或處理異常讀 [限制及排錯](references/troubleshooting.md)。
 
 ## 不可改變的安全條件
@@ -24,3 +24,11 @@ description: Set up, reproduce, or troubleshoot a consent-based Android phone as
 
 ## 交付
 提供已驗證和未驗證清單、使用者如何開始/停止/撤銷、無 USB 的實測和限時 broker 已關閉的證據。遇到裝置或版本不同需重新驗證，不能宣稱通用即裝即用。
+
+## v0.7 新增功能
+- `open parked`：開啟另行安裝的 [Parked](https://f-droid.org/packages/com.bartixxx.parked/)，可由用戶自行設定汽車藍牙斷線後記錄泊車位置；並非 Google Maps 原生自動泊車標記，Talk2Pocket 不讀取泊車位置。
+- `settings wifi/bluetooth/sound/display`：打開指定系統設定頁，不代為更改權限。
+- `volume 0–100`：調校媒體音量；`media play/pause/next/previous`：向現行媒體工作階段傳送控制指令，未保證播放效果。
+- 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。
+
+The Android and Python allowlists accept only the exact commands shown above; no arbitrary settings, raw packages, or screen controls.

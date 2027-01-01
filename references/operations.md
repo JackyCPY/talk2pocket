@@ -8,7 +8,7 @@ python paired_bridge.py send-standby open calculator
 python paired_bridge.py send-standby open maps
 python paired_bridge.py send-standby dial 02012345678
 ```
-撥號例子只開撥號畫面，測試應由本人提供合法測試號碼；不要打出去。固定 app: maps, chatgpt, calculator, clock, camera（Samsung/部分通用 Android package）。不開銀行或其他任意 Apps。導航為 Google Maps 路線預覽，目的地先核實。
+撥號例子只開撥號畫面，測試應由本人提供合法測試號碼；不要打出去。固定 app: maps, chatgpt, calculator, clock, camera, parked（Samsung/部分通用 Android package）。不開銀行或其他任意 Apps。導航為 Google Maps 路線預覽，目的地先核實。
 PC 單次 broker 最長 45 秒，command TTL 30 秒，結果或超時即關閉。不要常駐公開服務、不重送不確定命令。正常結束 `trip-control.dpapi` 不存在。命令若 timeout，先查服務狀態或本人確認；未執行則請本人重新開啟待命。
 
 ## 驗收清單
@@ -27,3 +27,9 @@ PC 單次 broker 最長 45 秒，command TTL 30 秒，結果或超時即關閉�
 
 ## 分享版打包驗證（2027-01-01）
 獨立乾淨資料夾驗證 24 Python tests、21 TripGate、22 StandbyGate assertions 全通過；Android SDK 36 編譯及 zipalign 成功，新獨立簽名 APK v3 驗證通過。未安裝分享版到任何手機；新擁有人必須重新配對及實機驗收。
+
+## v0.7 新增功能
+- `open parked`：開啟另行安裝的 [Parked](https://f-droid.org/packages/com.bartixxx.parked/)，可由用戶自行設定汽車藍牙斷線後記錄泊車位置；並非 Google Maps 原生自動泊車標記，Talk2Pocket 不讀取泊車位置。
+- `settings wifi/bluetooth/sound/display`：打開指定系統設定頁，不代為更改權限。
+- `volume 0–100`：調校媒體音量；`media play/pause/next/previous`：向現行媒體工作階段傳送控制指令，未保證播放效果。
+- 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。

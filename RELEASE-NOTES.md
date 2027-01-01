@@ -1,3 +1,16 @@
+# Talk2Pocket v0.7.0-beta
+
+## New in this beta
+- Fixed Wi-Fi, Bluetooth, sound and display setting pages; no permission changes.
+- Media volume (0–100%) and media play/pause/next/previous commands.
+- Launch optional independently installed [Parked](https://f-droid.org/packages/com.bartixxx.parked/); no location access by Talk2Pocket.
+
+## Verification
+24 Python tests and 51 pure Java assertions passed, APK compiled and v3 signature verified. The separately signed private v0.7 build on Samsung Fold successfully launched calculator, all four settings pages, and Parked; media volume was changed and restored. Real car disconnect, media playback outcome, and independent physical testing of the rebranded APK remain pending. This remains an experimental beta.
+
+Existing lock-screen, consent, expiry, pairing and Stop protections remain. No raw shell, accessibility, arbitrary application control, personal data access or payments.
+
+## Previous release
 # Talk2Pocket v0.6.0-beta
 
 Public experimental preview of a consent-first Windows-to-Android personal assistant bridge. The companion opens a Maps route preview, a limited selection of apps, or the dialler on an explicitly paired and opted-in device.

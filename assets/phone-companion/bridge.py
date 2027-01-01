@@ -8,7 +8,7 @@ PAIR_FILE = ROOT/"bridge-session.key"
 CERT_FILE = ROOT/"bridge-session-cert.pem"
 TAILNET_RANGE = ipaddress.IPv4Network("100.64.0.0/10")
 PORT = 8768
-ALLOWED_APPS = {"maps","chatgpt","calculator","clock","camera"}
+ALLOWED_APPS = {"maps","chatgpt","calculator","clock","camera","parked"}
 MAX_BODY = 4096
 
 def valid(action,arg):
@@ -16,6 +16,9 @@ def valid(action,arg):
     if action == "navigate": return 0 < len(arg.strip()) <= 200 and "://" not in arg and not any(ord(c)<32 or ord(c)==127 for c in arg)
     if action == "open": return arg in ALLOWED_APPS
     if action == "dial": return bool(re.fullmatch(r"\+?[0-9]{3,18}",arg))
+    if action == "settings": return arg in {"wifi","bluetooth","sound","display"}
+    if action == "volume": return bool(re.fullmatch(r"(?:0|[1-9][0-9]?|100)",arg))
+    if action == "media": return arg in {"play","pause","next","previous"}
     return False
 
 class Broker:
@@ -190,7 +193,7 @@ def serve(tailnet=False):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);s=ap.add_subparsers(dest="cmd",required=True);s.add_parser("serve");s.add_parser("serve-tailnet");s.add_parser("status")
-    send=s.add_parser("send");send.add_argument("action",choices=["navigate","open","dial"]);send.add_argument("arg")
+    send=s.add_parser("send");send.add_argument("action",choices=["navigate","open","dial","settings","volume","media"]);send.add_argument("arg")
     ns=ap.parse_args()
     if ns.cmd in {"serve","serve-tailnet"}:serve(ns.cmd=="serve-tailnet");return
     token=PAIR_FILE.read_text(encoding="ascii").strip()

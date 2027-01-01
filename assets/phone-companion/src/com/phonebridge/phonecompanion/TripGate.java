@@ -23,8 +23,11 @@ final class TripGate {
     static boolean valid(String action,String arg){
         if(arg==null)return false;
         if("navigate".equals(action))return !arg.trim().isEmpty()&&arg.length()<=200&&!arg.chars().anyMatch(c->c<32||c==127)&&!arg.contains("://");
-        if("open".equals(action))return java.util.Arrays.asList("maps","chatgpt","calculator","clock","camera").contains(arg);
+        if("open".equals(action))return java.util.Arrays.asList("maps","chatgpt","calculator","clock","camera","parked").contains(arg);
         if("dial".equals(action))return arg.matches("\\+?[0-9]{3,18}");
+        if("settings".equals(action))return java.util.Arrays.asList("wifi","bluetooth","sound","display").contains(arg);
+        if("volume".equals(action))return arg.matches("(?:0|[1-9][0-9]?|100)");
+        if("media".equals(action))return java.util.Arrays.asList("play","pause","next","previous").contains(arg);
         return false;
     }
 }

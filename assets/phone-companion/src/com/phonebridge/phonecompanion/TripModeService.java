@@ -221,6 +221,8 @@ public final class TripModeService extends Service {
         if("navigate".equals(action))in=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+Uri.encode(arg))).setPackage("com.google.android.apps.maps");
         else if("dial".equals(action))in=new Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",arg,null));
         else if("open".equals(action))for(String pkg:MainActivity.APPS.get(arg)){in=getPackageManager().getLaunchIntentForPackage(pkg);if(in!=null)break;}
+        else if("settings".equals(action))in=DailyControls.settings(arg);
+        else if("volume".equals(action)||"media".equals(action))return allowed()&&DailyControls.apply(this,action,arg);
         if(in==null)return false;
         // Recheck immediately before direct activity launch. No lock-screen flags or user-gesture simulation.
         if(!allowed())return false;

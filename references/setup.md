@@ -10,7 +10,7 @@
 
 ## 2. 選擇安裝版本
 
-**最快：已附帶獨立簽署的分享版 APK**（`assets/apk/Talk2Pocket-v0.6-preview.apk`），無需自行編譯。檢查 SHA-256 為 `9A853B257951B405AE74BB3B1B5A212F885C2B3CB7ED37A1DC70EF6E744883B2`，以及 APK 簽署驗證；簽署 v3 已通過。與原版相同行為及 v0.6 source，獨立 package ID 和簽名，沒有配對資訊。分享版尚未裝到實機，必須按驗收清單重新測試。選此方案，複製 APK 到運行資料夾的 dist\PhoneCompanion.apk 並進入步驟 3；PC 仍要複製 Python source 和裝依賴。若希望自己掌控將來升級，請從下面的自編譯版開始。不能以自行簽署 APK 直接升級此分享簽署版，換簽名需要先解除配對和本人同意重新安裝。
+**最快：已附帶獨立簽署的分享版 APK**（`assets/apk/Talk2Pocket-v0.7-preview.apk`），無需自行編譯。檢查 SHA-256 為 `B697C1B09A49939ACA1B59DFEE77D84D40F2992BC79DF444B9C67BA659730829`，以及 APK 簽署驗證；簽署 v3 已通過。與原版相同行為及 v0.7 source，獨立 package ID 和簽名，沒有配對資訊。分享版尚未裝到實機，必須按驗收清單重新測試。選此方案，複製 APK 到運行資料夾的 dist\PhoneCompanion.apk 並進入步驟 3；PC 仍要複製 Python source 和裝依賴。若希望自己掌控將來升級，請從下面的自編譯版開始。不能以自行簽署 APK 直接升級此分享簽署版，換簽名需要先解除配對和本人同意重新安裝。
 
 **長期自行維護：編譯與自簽**
 在剛複製的程式資料夾 PowerShell：
@@ -46,3 +46,9 @@ New-Item dist -ItemType Directory -Force
 ## 5. Dot 與電源鍵
 Android ChatGPT 的原生 Dot shortcut（如版本提供）可以 pin 主畫面；點開正確的 Dot 話題，點通話或輸入文字。通用 ChatGPT 預設數位助手可能不是同一 Dot；不要把長按開機鍵說成能直接開始指定 Dot 通話。保留原本 Gemini/其他助手，除非擁有人明確要求更改；使用手機正常設定恢復。普通 ChatGPT 語音與這條自建橋不是自動接通。
 
+
+## v0.7 新增功能
+- `open parked`：開啟另行安裝的 [Parked](https://f-droid.org/packages/com.bartixxx.parked/)，可由用戶自行設定汽車藍牙斷線後記錄泊車位置；並非 Google Maps 原生自動泊車標記，Talk2Pocket 不讀取泊車位置。
+- `settings wifi/bluetooth/sound/display`：打開指定系統設定頁，不代為更改權限。
+- `volume 0–100`：調校媒體音量；`media play/pause/next/previous`：向現行媒體工作階段傳送控制指令，未保證播放效果。
+- 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。

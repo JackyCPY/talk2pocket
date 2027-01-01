@@ -1,1 +1,2 @@
 9a853b257951b405ae74bb3b1b5a212f885c2b3cb7ed37a1dc70ef6e744883b2  assets/apk/Talk2Pocket-v0.6-preview.apk
+b697c1b09a49939aca1b59dfee77d84d40f2992bc79df444b9c67ba659730829  assets/apk/Talk2Pocket-v0.7-preview.apk

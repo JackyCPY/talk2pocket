@@ -24,6 +24,14 @@ public final class TripGateTest {
         check(TripGate.valid("dial","+441234567890"),"dial UI");
         check(!TripGate.valid("dial","*123#"),"USSD denied");
         check(!TripGate.valid("shell","cmd"),"no shell");
+        check(TripGate.valid("open","parked"),"parked app");
+        check(TripGate.valid("settings","bluetooth"),"fixed settings page");
+        check(!TripGate.valid("settings","security"),"security settings denied");
+        check(TripGate.valid("volume","50"),"volume range");
+        check(!TripGate.valid("volume","101"),"overrange");
+        check(!TripGate.valid("volume","01"),"noncanonical");
+        check(TripGate.valid("media","pause"),"media pause");
+        check(!TripGate.valid("media","record"),"record denied");
         g.stop();check(!g.allowed(1001,true,true,true,true,true),"explicit stop");
         boolean invalid=false;try{new TripGate(120,1000);}catch(IllegalArgumentException e){invalid=true;}check(invalid,"duration capped");
         System.out.println(count+" TripGate assertions passed (pure Java; no Android phone operation)");
