@@ -1,0 +1,29 @@
+# 日常使用與驗收
+
+## 指令
+確認擁有人已選擇待命，PC在線，同私人 tailnet；從 Agent 已獲擁有人授權的 Windows 環境進入部署資料夾。只有真正明確指令，例如：
+```powershell
+python paired_bridge.py send-standby navigate "British Museum, London"
+python paired_bridge.py send-standby open calculator
+python paired_bridge.py send-standby open maps
+python paired_bridge.py send-standby dial 02012345678
+```
+撥號例子只開撥號畫面，測試應由本人提供合法測試號碼；不要打出去。固定 app: maps, chatgpt, calculator, clock, camera（Samsung/部分通用 Android package）。不開銀行或其他任意 Apps。導航為 Google Maps 路線預覽，目的地先核實。
+PC 單次 broker 最長 45 秒，command TTL 30 秒，結果或超時即關閉。不要常駐公開服務、不重送不確定命令。正常結束 `trip-control.dpapi` 不存在。命令若 timeout，先查服務狀態或本人確認；未執行則請本人重新開啟待命。
+
+## 驗收清單
+- [ ] Python `python -m unittest discover -v`：24 tests。
+- [ ] Java 閘門測試（不接手機）：以 JDK javac 編譯 src 下的 TripGate.java、StandbyGate.java 與 tests/*.java 到臨時 classes；java 執行 com.phonebridge.phonecompanion.TripGateTest 和 StandbyGateTest；應為 21 和 22 assertions。
+- [ ] APK build、zipalign、個人簽署 verify，manifest permission 與非 exported service 檢查。
+- [ ] 實機首次配對，未授權或錯配對應拒絕；拔線後按一次本人確認，桌面 Agent 經 tailnet 發導航、計數機。
+- [ ] 確認實體畫面（USB仍接時可用 `adb shell dumpsys activity activities` 的 topResumedActivity；拔線後請本人確認）；`dispatch_accepted` 不代表畫面已驗證。
+- [ ] 全屏 Dot 語音/文字連續兩個指令；每個 broker 完成後 listener 關閉，無 control file。
+- [ ] 本人清除普通 Recents（僅已同意繼續模式）；服務通知仍在，發新命令；不包括 Samsung Device Care 深度清理。
+- [ ] 鎖屏／熄屏拒絕，解鎖只允許新命令；按通知 Stop 拒絕下一條；Force Stop/重啟後不可未經同意偷偷恢復。兩端撤銷配對後舊信任不可用。逐項實測。
+- [ ] 如需要在戶外經數據使用，保持 PC 在線，手機切 Wi-Fi 至流動數據；停車/安全環境實測，不在駕駛中操作。
+
+## 原 v0.6 既有實測
+原版 Samsung Fold / Android 17、Windows 11；v0.2 實際拔線及路線確認，v0.3 一次配對多行程，v0.5 全屏指令及 broker 自動關閉，v0.6 實測普通 Recents 全清後計數機仍能開；v0.6 完整拔線、鎖屏與本人 Stop 最終實測尚未完成。新分享版改了品牌／package ID，須重新裝置驗收，不可把原版實測當作新機已通過。
+
+## 分享版打包驗證（2027-01-01）
+獨立乾淨資料夾驗證 24 Python tests、21 TripGate、22 StandbyGate assertions 全通過；Android SDK 36 編譯及 zipalign 成功，新獨立簽名 APK v3 驗證通過。未安裝分享版到任何手機；新擁有人必須重新配對及實機驗收。

@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.phonebridge.phonecompanion" android:versionCode="6" android:versionName="0.6">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <queries>
+        <package android:name="com.google.android.apps.maps"/>
+        <package android:name="com.openai.chatgpt"/>
+        <package android:name="com.sec.android.app.popupcalculator"/>
+        <package android:name="com.google.android.calculator"/>
+        <package android:name="com.sec.android.app.clockpackage"/>
+        <package android:name="com.google.android.deskclock"/>
+        <package android:name="com.sec.android.app.camera"/>
+        <package android:name="com.android.camera2"/>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH"/></intent>
+        <intent><action android:name="android.intent.action.DIAL"/><data android:scheme="tel"/></intent>
+    </queries>
+    <application android:label="Talk2Pocket" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:networkSecurityConfig="@xml/network_security" android:supportsRtl="true">
+        <service android:name=".TripModeService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started private phone command standby (optional continuation after Recents dismissal) with ongoing notification, explicit stop, suspension while locked, short authenticated sessions; no audio, screen capture or boot restart"/>
+        </service>
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+
+
