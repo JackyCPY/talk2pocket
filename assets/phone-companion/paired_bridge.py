@@ -314,7 +314,7 @@ def gui():
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("gui");t=sub.add_parser("trip");t.add_argument("minutes",type=int,choices=sorted(DURATIONS));ta=sub.add_parser("trip-auto");ta.add_argument("minutes",type=int,choices=sorted(DURATIONS));sub.add_parser("status");sub.add_parser("stop");sub.add_parser("trip-single")
-    s=sub.add_parser("send");s.add_argument("action",choices=["navigate","open","dial","settings","volume","media"]);s.add_argument("arg");a=sub.add_parser("send-auto");a.add_argument("action",choices=["navigate","open","dial","settings","volume","media"]);a.add_argument("arg");b=sub.add_parser("send-standby");b.add_argument("action",choices=["navigate","open","dial","settings","volume","media"]);b.add_argument("arg")
+    s=sub.add_parser("send");s.add_argument("action",choices=["navigate","open","dial","settings","volume","media"]);s.add_argument("arg");a=sub.add_parser("send-auto");a.add_argument("action",choices=["navigate","open","dial","settings","volume","media"]);a.add_argument("arg");b=sub.add_parser("send-standby");b.add_argument("action",choices=["navigate","open","dial","settings","volume","media","install","install-status"]);b.add_argument("arg")
     x=p.parse_args()
     if x.cmd=="gui":gui()
     elif x.cmd in ("trip","trip-auto"):serve(x.minutes,x.cmd=="trip-auto")
@@ -324,6 +324,3 @@ def main():
     elif x.cmd in ("send-auto","send-standby"):print(json.dumps(auto_send(x.action,x.arg,single=x.cmd=="send-standby"),ensure_ascii=False))
     else:print(json.dumps(send_command(x.action,x.arg),ensure_ascii=False))
 if __name__=="__main__":main()
-
-
-

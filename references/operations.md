@@ -12,8 +12,8 @@ python paired_bridge.py send-standby dial 02012345678
 PC 單次 broker 最長 45 秒，command TTL 30 秒，結果或超時即關閉。不要常駐公開服務、不重送不確定命令。正常結束 `trip-control.dpapi` 不存在。命令若 timeout，先查服務狀態或本人確認；未執行則請本人重新開啟待命。
 
 ## 驗收清單
-- [ ] Python `python -m unittest discover -v`：24 tests。
-- [ ] Java 閘門測試（不接手機）：以 JDK javac 編譯 src 下的 TripGate.java、StandbyGate.java 與 tests/*.java 到臨時 classes；java 執行 com.phonebridge.phonecompanion.TripGateTest 和 StandbyGateTest；應為 21 和 22 assertions。
+- [ ] Python `python -m unittest discover -v`：27 tests。
+- [ ] Java 閘門測試（不接手機）：以 JDK javac 編譯 src 下的 TripGate.java、StandbyGate.java、InstallRequest.java 與 tests/*.java 到臨時 classes；java 執行 com.phonebridge.phonecompanion.TripGateTest、StandbyGateTest、InstallRequestTest；應為 29、22、11 assertions。
 - [ ] APK build、zipalign、個人簽署 verify，manifest permission 與非 exported service 檢查。
 - [ ] 實機首次配對，未授權或錯配對應拒絕；拔線後按一次本人確認，桌面 Agent 經 tailnet 發導航、計數機。
 - [ ] 確認實體畫面（USB仍接時可用 `adb shell dumpsys activity activities` 的 topResumedActivity；拔線後請本人確認）；`dispatch_accepted` 不代表畫面已驗證。
@@ -33,3 +33,6 @@ PC 單次 broker 最長 45 秒，command TTL 30 秒，結果或超時即關閉�
 - `settings wifi/bluetooth/sound/display`：打開指定系統設定頁，不代為更改權限。
 - `volume 0–100`：調校媒體音量；`media play/pause/next/previous`：向現行媒體工作階段傳送控制指令，未保證播放效果。
 - 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。
+
+## v0.8 APK 安裝請求
+只准於本人當次要求安裝，先核對 GitHub 發布者真係開發者；只接受正式公開 release 的 100 MiB 內單一 APK、官方 SHA-256。`python prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。手機在長期待命、已解鎖時收到五分鐘通知；本人撳開以下載，再由 Android 原生確認安裝。首次本人可選是否授權此來源。不要自動同意或繞過系統警告。可取消、Stop 或撤銷來源權限。PC 回報送達不是安裝成功。只用 `python paired_bridge.py send-standby install-status "<exact verified_descriptor>"` 核對匹配成功回報；未確認不可自行重送。私下新版已驗證送達，實際安裝回報未確認。公開獨立 APK 尚未實機測試。

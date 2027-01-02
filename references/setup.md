@@ -10,7 +10,7 @@
 
 ## 2. 選擇安裝版本
 
-**最快：已附帶獨立簽署的分享版 APK**（`assets/apk/Talk2Pocket-v0.7-preview.apk`），無需自行編譯。檢查 SHA-256 為 `B697C1B09A49939ACA1B59DFEE77D84D40F2992BC79DF444B9C67BA659730829`，以及 APK 簽署驗證；簽署 v3 已通過。與原版相同行為及 v0.7 source，獨立 package ID 和簽名，沒有配對資訊。分享版尚未裝到實機，必須按驗收清單重新測試。選此方案，複製 APK 到運行資料夾的 dist\PhoneCompanion.apk 並進入步驟 3；PC 仍要複製 Python source 和裝依賴。若希望自己掌控將來升級，請從下面的自編譯版開始。不能以自行簽署 APK 直接升級此分享簽署版，換簽名需要先解除配對和本人同意重新安裝。
+**最快：已附帶獨立簽署的分享版 APK**（`assets/apk/Talk2Pocket-v0.8-preview.apk`），無需自行編譯。檢查 SHA-256 為 `9D4506234AF4D995749F2C7BF6F0A59776006E5A8EA31ECADF762D929C112CE8`，以及 APK 簽署驗證；簽署 v3 已通過。與原版相同行為及 v0.8 source，獨立 package ID 和簽名，沒有配對資訊。分享版尚未裝到實機，必須按驗收清單重新測試。選此方案，複製 APK 到運行資料夾的 dist\PhoneCompanion.apk 並進入步驟 3；PC 仍要複製 Python source 和裝依賴。若希望自己掌控將來升級，請從下面的自編譯版開始。不能以自行簽署 APK 直接升級此分享簽署版，換簽名需要先解除配對和本人同意重新安裝。
 
 **長期自行維護：編譯與自簽**
 在剛複製的程式資料夾 PowerShell：
@@ -52,3 +52,6 @@ Android ChatGPT 的原生 Dot shortcut（如版本提供）可以 pin 主畫面�
 - `settings wifi/bluetooth/sound/display`：打開指定系統設定頁，不代為更改權限。
 - `volume 0–100`：調校媒體音量；`media play/pause/next/previous`：向現行媒體工作階段傳送控制指令，未保證播放效果。
 - 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。
+
+
+Optional v0.8 APK offers require the owner to personally enable Android's install-from-this-source permission (REQUEST_INSTALL_PACKAGES). Keep it off if not required. Every install still requires handset confirmation. See operations.md.

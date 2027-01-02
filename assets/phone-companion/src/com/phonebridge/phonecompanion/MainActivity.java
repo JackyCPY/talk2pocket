@@ -129,6 +129,7 @@ public final class MainActivity extends Activity {
     private boolean valid(String action,String arg){return TripGate.valid(action,arg);}
     private boolean dispatch(String action,String arg){
         if (!resumed||!unlocked()){status.setText("手機未解鎖或 App 不在前景，未執行。");return false;}
+        if("install".equals(action)||"install-status".equals(action)){status.setText("APK 請求只支援已配對長期待命。");return false;}
         if(!valid(action,arg)){status.setText("未執行：指令不在允許範圍內。");return false;}
         try{
             if("navigate".equals(action)){
@@ -396,9 +397,3 @@ public final class MainActivity extends Activity {
         });
     }
 }
-
-
-
-
-
-

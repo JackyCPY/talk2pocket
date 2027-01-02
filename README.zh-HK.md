@@ -6,7 +6,7 @@
 - 私人 Tailscale，TLS pin、HMAC、一次性短效命令。電腦只在指令時啟動橋接，最長 45 秒。
 - 待命可經通知停止、鎖屏/熄屏暫停，Android 重啟、Force Stop 或回收後需本人重新開啟。
 - Windows 電腦必須開住、在線、已連接 Agent。普通 ChatGPT 語音不等於指定 Dot。
-- 這是 MIT 授權 v0.7.0-beta 公開測試版，重命名版本尚未完成實機驗收，不能承諾所有機型可用。
+- 這是 MIT 授權 v0.8.0-beta 公開測試版，重命名版本尚未完成實機驗收，不能承諾所有機型可用。
 
 [Agent skill](SKILL.md) · [安裝配對](references/setup.md) · [日常操作與測試](references/operations.md) · [疑難排解](references/troubleshooting.md)
 
@@ -19,3 +19,9 @@
 - `settings wifi/bluetooth/sound/display`：打開指定系統設定頁，不代為更改權限。
 - `volume 0–100`：調校媒體音量；`media play/pause/next/previous`：向現行媒體工作階段傳送控制指令，未保證播放效果。
 - 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。
+
+## v0.8 新增：APK 安裝請求（測試版）
+- 支援使用者指定的 GitHub 官方正式發布 APK（100 MiB 內，須有官方 SHA-256、單一有效簽章）；不接受任意網站、檔案或系統 App。
+- 電腦核對發布資料及 APK，手機收到通知後本人撳開，再自行核對檔案。首次由本人開啟此來源安裝 App 權限；每次仍須 Android 原生 Install 確認。無 root、wireless ADB、靜默安裝或自動授權。
+- 五分鐘有效，鎖屏、熄屏或停止待命即取消。`dispatch_accepted` 只表示請求送達；`install-status` 只在匹配成功回報時接受。27 Python、62 Java 檢查已通過；私人實機已確認通知送達，最終安裝及公開版尚待實機確認。
+- 使用方法：`python prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。詳見 [安裝請求及驗收](references/operations.md) 與 [更新日誌](RELEASE-NOTES.md)。

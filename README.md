@@ -5,7 +5,7 @@
 
 Speak or type to an agent that already has authorised access to your Windows PC. Talk2Pocket can send a narrowly scoped request over your private Tailscale network to your Android companion, without keeping a USB cable connected or exposing a public control port.
 
-**Status:** v0.7.0-beta public experimental preview, not a production-ready release. The private v0.7 build was tested on a Samsung Fold / Windows 11: calculator, all four settings pages, Parked launch, and media volume change and restoration. Earlier builds passed USB-disconnected and recent-apps clearance tests. The public rebranded APK needs fresh real-device acceptance testing. Media playback and actual parking detection remain unverified. Compatibility with other devices and Android versions is not guaranteed.
+**Status:** v0.8.0-beta experimental preview. Private Samsung Fold / Android 17 testing confirmed installation of the companion, retained pairing and delivery of an APK offer. Final APK installation confirmation and the separately signed public APK real-device acceptance remain pending. See [release notes](RELEASE-NOTES.md).
 
 [繁體中文介紹](README.zh-HK.md) · [Agent skill](SKILL.md) · [Install & pair (English)](references/setup-en.md) · [安裝及配對（中文）](references/setup.md) · [Security](SECURITY.md)
 
@@ -19,6 +19,7 @@ Speak or type to an agent that already has authorised access to your Windows PC.
 | Open Wi-Fi, Bluetooth, sound or display settings | Opens the fixed page, does not modify permissions. |
 | Set media volume to 40% | Sets media volume to closest available device step. |
 | Pause, play, next, previous | Sends a media key to the active session; playback outcome is not guaranteed. |
+| Prepare an official GitHub APK | Sends a five-minute, user-confirmed offer; Android always requires the owner to confirm installation. |
 | Open Parked | Launches the independently installed [Parked](https://f-droid.org/packages/com.bartixxx.parked/) app; no parking data is read by Talk2Pocket. |
 
 Apps: Maps, ChatGPT, calculator, clock, camera or Parked, subject to the phone's available packages. No screen reading, arbitrary taps, arbitrary commands, calls, messages, background microphone, banking, or payment operations.
@@ -52,6 +53,16 @@ python paired_bridge.py send-standby open parked
 5. Confirm the requested screen appears. A dispatch acknowledgement is not a visual confirmation. Stop standby using the notification whenever desired.
 
 For an agent, provide the entire `SKILL.md` and reference folder, not your runtime state. A generic ChatGPT voice conversation cannot automatically invoke the bridge; use the specific agent with authorised Windows access. There is no supported automatic hook for a specific Dot voice call. This is an independent project, not affiliated with or endorsed by OpenAI, Google, Samsung, Android, or Tailscale.
+
+## Optional APK installation offers (v0.8 beta)
+
+Only install apps that the device owner explicitly requests, from a verified publisher's public, stable GitHub release with a published asset SHA-256 (single APK, up to 100 MiB). On the Windows host, with Android SDK Build Tools 36.1.0 and Java installed:
+
+```powershell
+python prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send
+```
+
+The phone must be explicitly in paired standby, unlocked and online. Tap the install-offer notification within five minutes. Review the source, package and certificate; the companion downloads and verifies the APK locally. The first time, Android requires you to personally allow this source to install apps; return and confirm the native **Install** prompt. You can cancel, stop standby, or revoke that source permission at any time. If Android refuses an APK, do not bypass its protections. The PC listener closes after dispatch. `install-status` accepts the exact verified descriptor and returns an accepted receipt only after a matching successful system callback; a refused receipt means unconfirmed, not proof of failure. The current preview has not completed the independent physical acceptance test. It does not install arbitrary URLs, local files, Play Store apps, system apps or its own upgrades.
 
 ## Reproducibility and trust
 Source is in `assets/phone-companion/`. Python tests cover authentication, expiry, replay rejection, allowed commands, revocation, private-network selection and short broker lifecycle. Pure Java tests cover trip and standby safety gates. Build and acceptance instructions are in the references. Please report device/OS and reproducible steps without logs containing secrets or personal destinations.

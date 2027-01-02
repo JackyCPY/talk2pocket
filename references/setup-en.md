@@ -13,3 +13,6 @@
 For detailed build steps in Traditional Chinese, see [setup.md](setup.md).
 
 Optional parking: install Parked separately from [F-Droid](https://f-droid.org/packages/com.bartixxx.parked/); select your own car Bluetooth device and personally grant the app the permissions needed for parking. Talk2Pocket opens Parked but does not receive its location data. No other apps are bundled.
+
+
+Optional v0.8 APK offers require the owner to personally enable Android's install-from-this-source permission (REQUEST_INSTALL_PACKAGES). Keep it off if not required. Every install still requires handset confirmation. See operations.md.

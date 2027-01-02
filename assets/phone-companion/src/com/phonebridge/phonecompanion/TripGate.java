@@ -22,6 +22,7 @@ final class TripGate {
     void stop(){stopped=true;}
     static boolean valid(String action,String arg){
         if(arg==null)return false;
+        if("install".equals(action)||"install-status".equals(action))return InstallRequest.parse(arg)!=null;
         if("navigate".equals(action))return !arg.trim().isEmpty()&&arg.length()<=200&&!arg.chars().anyMatch(c->c<32||c==127)&&!arg.contains("://");
         if("open".equals(action))return java.util.Arrays.asList("maps","chatgpt","calculator","clock","camera","parked").contains(arg);
         if("dial".equals(action))return arg.matches("\\+?[0-9]{3,18}");
@@ -31,4 +32,3 @@ final class TripGate {
         return false;
     }
 }
-

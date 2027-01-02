@@ -1,6 +1,6 @@
 ---
 name: android-private-phone-bridge
-description: Set up, reproduce, or troubleshoot a consent-based Android phone assistant controlled by a user's own connected Windows agent, using an authenticated Tailscale bridge, Google Maps route previews and a limited app allowlist. Includes the reusable v0.7 source, setup, pairing and validation.
+description: Set up, reproduce, or troubleshoot a consent-based Android phone assistant controlled by a user's own connected Windows agent, using an authenticated Tailscale bridge, Google Maps route previews and a limited app allowlist. Includes the reusable v0.8 source, setup, pairing and validation.
 ---
 
 # Android 私人手機橋接 Skill
@@ -11,7 +11,7 @@ description: Set up, reproduce, or troubleshoot a consent-based Android phone as
 ## 先判斷
 - 擁有人親自確認手機、電腦及私人網絡所有權；只在其明確授權下安裝、配對、執行、改設定。不可使用他人配對資料。
 - 已有相同裝置的部署時先讀其進度，保留原 APK 簽署身分及配對，勿直接重裝分享版。
-- 新部署讀 [安裝與配對](references/setup.md)，以 `assets/phone-companion/` 的 v0.7 可重建原始碼為準。每位使用者自行下載官方 ChatGPT（如用 Dot）、Tailscale、Android SDK；伴侶是自建 APK，不是商店第三方 App。
+- 新部署讀 [安裝與配對](references/setup.md)，以 `assets/phone-companion/` 的 v0.8 可重建原始碼為準。每位使用者自行下載官方 ChatGPT（如用 Dot）、Tailscale、Android SDK；伴侶是自建 APK，不是商店第三方 App。
 - 要開啟手機功能讀 [日常使用與驗收](references/operations.md)。要擴充、研究雲端或處理異常讀 [限制及排錯](references/troubleshooting.md)。
 
 ## 不可改變的安全條件
@@ -32,3 +32,6 @@ description: Set up, reproduce, or troubleshoot a consent-based Android phone as
 - 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。
 
 The Android and Python allowlists accept only the exact commands shown above; no arbitrary settings, raw packages, or screen controls.
+
+## v0.8 APK 安裝請求（Optional beta）
+只在本人當次明確要求安裝時查證官方 GitHub 正式 release 與發布者，使用 `prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。100 MiB 內、官方 SHA-256、單一有效簽章；不傳任意 URL、本機檔案或任意 shell。本人必須在手機撳通知下載，首次本人授權來源，Android 每次原生確認。切勿代按 Install／自動賦權、關閉 Play Protect 或繞過鎖屏。`dispatch_accepted` 是通知送達，`install-status` 只在匹配成功 callback 後確認；沒有結果不要重送。私人實機已驗證通知送達；最終安裝與公開重牌 APK 實機驗收仍未完成。

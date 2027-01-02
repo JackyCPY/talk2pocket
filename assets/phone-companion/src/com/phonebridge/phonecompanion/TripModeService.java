@@ -120,7 +120,7 @@ public final class TripModeService extends Service {
     }
     private void suspendStandby(){
         if(!standby||standbyGate==null||standbyGate.suspended())return;
-        standbyGate.suspend();clearSession();nextNotice=0;
+        InstallOffers.cancel(this);standbyGate.suspend();clearSession();nextNotice=0;
         getSystemService(NotificationManager.class).notify(NOTIF,notice("鎖屏／熄屏：已暫停，舊指令不執行"));
     }
     private void resumeStandby(){
@@ -128,6 +128,7 @@ public final class TripModeService extends Service {
         standbyGate.resume(System.currentTimeMillis());nextNetwork=0;nextNotice=0;
     }
     private void tick(){
+        InstallOffers.expire(this);
         if(standby){
             NotificationManager nm=getSystemService(NotificationManager.class);
             if(!permissions(this)||nm.getNotificationChannel(CHANNEL)==null||nm.getNotificationChannel(CHANNEL).getImportance()==NotificationManager.IMPORTANCE_NONE){end("權限已取消");return;}
@@ -217,6 +218,8 @@ public final class TripModeService extends Service {
     }
     private boolean dispatch(String action,String arg){
         if(!allowed()||!TripGate.valid(action,arg))return false;
+        if("install".equals(action))return standby&&InstallOffers.offer(this,arg);
+        if("install-status".equals(action))return standby&&InstallOffers.confirmed(arg);
         Intent in=null;
         if("navigate".equals(action))in=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+Uri.encode(arg))).setPackage("com.google.android.apps.maps");
         else if("dial".equals(action))in=new Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",arg,null));
@@ -233,7 +236,7 @@ public final class TripModeService extends Service {
     private void revokeAsync(String auth,String ep,String p){if(!auth.isEmpty()&&!net.isShutdown())net.submit(()->revoke(auth,ep,p));}
     private void end(String why){
         if(cleaning)return;
-        cleaning=true;active=false;if(gate!=null)gate.stop();if(standbyGate!=null)standbyGate.stop();ui.removeCallbacksAndMessages(null);
+        cleaning=true;InstallOffers.cancel(this);active=false;if(gate!=null)gate.stop();if(standbyGate!=null)standbyGate.stop();ui.removeCallbacksAndMessages(null);
         final String auth=sessionToken,ep=endpoint,p=pin;sessionToken="";secret="";revokeAsync(auth,ep,p);
         if(chip!=null&&wm!=null){try{wm.removeViewImmediate(chip);}catch(Exception ignored){}chip=null;}
         if(screenReceiver){try{unregisterReceiver(screenOff);}catch(Exception ignored){}screenReceiver=false;}
@@ -250,5 +253,3 @@ public final class TripModeService extends Service {
     @Override public void onTimeout(int startId,int fgsType){end("Android 行程到期");}
     @Override public void onDestroy(){end("已停止");net.shutdown();super.onDestroy();}
 }
-
-

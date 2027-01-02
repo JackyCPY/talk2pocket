@@ -11,8 +11,19 @@ PORT = 8768
 ALLOWED_APPS = {"maps","chatgpt","calculator","clock","camera","parked"}
 MAX_BODY = 4096
 
+def valid_install(arg):
+    if not isinstance(arg,str) or len(arg)>700:return False
+    x=arg.split("|")
+    if len(x)!=8:return False
+    patterns=[r"[A-Za-z0-9][A-Za-z0-9_-]{0,38}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}",r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}",r"[A-Za-z0-9][A-Za-z0-9_.-]{0,119}\.apk",r"[1-9][0-9]{0,8}",r"[a-f0-9]{64}",r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+",r"[1-9][0-9]{0,9}",r"[a-f0-9]{64}"]
+    if not all(re.fullmatch(p,v) for p,v in zip(patterns,x)) or len(x[5])>150:return False
+    package=x[5].lower()
+    if package=="com.phonebridge.phonecompanion" or "talk2pocket" in package or package.startswith(("android.","com.android.","com.google.android.","com.samsung.","com.sec.")):return False
+    return int(x[3])<=100*1024*1024 and int(x[6])<=2147483647
+
 def valid(action,arg):
     if not isinstance(action,str) or not isinstance(arg,str): return False
+    if action in ("install","install-status"):return valid_install(arg)
     if action == "navigate": return 0 < len(arg.strip()) <= 200 and "://" not in arg and not any(ord(c)<32 or ord(c)==127 for c in arg)
     if action == "open": return arg in ALLOWED_APPS
     if action == "dial": return bool(re.fullmatch(r"\+?[0-9]{3,18}",arg))
@@ -203,6 +214,3 @@ def main():
         out=request(token,"/command",{"id":secrets.token_hex(16),"action":ns.action,"arg":ns.arg,"expires":int(time.time()*1000)+30000})
     print(json.dumps(out,ensure_ascii=False))
 if __name__=="__main__":main()
-
-
-
