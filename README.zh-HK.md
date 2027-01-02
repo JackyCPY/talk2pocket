@@ -23,5 +23,5 @@
 ## v0.8 新增：APK 安裝請求（測試版）
 - 支援使用者指定的 GitHub 官方正式發布 APK（100 MiB 內，須有官方 SHA-256、單一有效簽章）；不接受任意網站、檔案或系統 App。
 - 電腦核對發布資料及 APK，手機收到通知後本人撳開，再自行核對檔案。首次由本人開啟此來源安裝 App 權限；每次仍須 Android 原生 Install 確認。無 root、wireless ADB、靜默安裝或自動授權。
-- 五分鐘有效，鎖屏、熄屏或停止待命即取消。`dispatch_accepted` 只表示請求送達；`install-status` 只在匹配成功回報時接受。27 Python、62 Java 檢查已通過；私人實機已確認通知送達，最終安裝及公開版尚待實機確認。
+- 五分鐘有效，鎖屏、熄屏或停止待命即取消。`dispatch_accepted` 只表示請求送達；`install-status` 只在匹配成功回報時接受。27 Python、62 Java 檢查已通過；私人實機已確認通知送達及本人確認後的 Panda 同版本重裝成功回報；公開版尚待獨立實機驗收。
 - 使用方法：`python prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。詳見 [安裝請求及驗收](references/operations.md) 與 [更新日誌](RELEASE-NOTES.md)。

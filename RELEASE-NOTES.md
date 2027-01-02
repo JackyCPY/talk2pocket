@@ -7,12 +7,12 @@
 - Existing navigation, dialler, app allowlist, media controls, private pairing and explicit Stop remain unchanged.
 
 ## Verification and limitations
-27 Python tests and 62 pure Java assertions passed for the private and rebranded source. The public preview compiles and is signed with the same public release certificate as v0.7 (not the private device key). On a Samsung Fold / Android 17, the private v0.8 upgrade installed, pairing remained intact and a genuine verified APK offer was accepted over Tailscale. Final Android installation confirmation and the independent rebranded APK device acceptance test are **not yet verified**. Treat this as an experimental preview; do not rely on unattended installation. No Android protection should be disabled to make it work.
+27 Python tests and 62 pure Java assertions passed for the private and rebranded source. The public preview compiles and is signed with the same public release certificate as v0.7 (not the private device key). On a Samsung Fold / Android 17, the private v0.8 upgrade installed, pairing remained intact and an authenticated APK offer for Panda Android 1.2.23 was accepted over Tailscale. The owner approved the installation on the handset, and the matching Android success callback was confirmed over a separate paired status query with USB disconnected. The independently signed rebranded APK’s physical acceptance test remains pending. Treat this as an experimental preview; do not rely on unattended installation. No Android protection should be disabled to make it work.
 
 ## 更新日誌（繁體中文）
 - 新增 GitHub 官方正式發布 APK 安裝請求。手機要本人撳通知及 Android「Install」確認；首次需本人授權此來源，唔會自動授權、靜默安裝或繞過安全保護。
 - 兩端核對 SHA-256、檔案大小（100 MiB 內）、套件版本及簽章。五分鐘有效，鎖屏、熄屏或 Stop 取消。保留導航、撥號畫面及所有舊有固定功能。
-- 27 項 Python 與 62 項 Java 檢查通過；私人實機已驗證 v0.8 安裝、保留配對及經私網送達安裝請求。最終 Android 安裝回報及公開重品牌版實機驗收仍未確認。測試版，非通用任意 APK 遠端安裝。
+- 27 項 Python 與 62 項 Java 檢查通過；私人實機已驗證 v0.8 安裝、保留配對及經私網送達安裝請求。本人在手機確認 Panda 1.2.23 同版本重裝，USB 已拔除，另一次私網指令已核實 Android 安裝成功回報。公開重品牌版實機驗收仍未確認。測試版，非通用任意 APK 遠端安裝。
 
 ## Previous releases
 # Talk2Pocket v0.7.0-beta

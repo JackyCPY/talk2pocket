@@ -34,4 +34,4 @@ description: Set up, reproduce, or troubleshoot a consent-based Android phone as
 The Android and Python allowlists accept only the exact commands shown above; no arbitrary settings, raw packages, or screen controls.
 
 ## v0.8 APK 安裝請求（Optional beta）
-只在本人當次明確要求安裝時查證官方 GitHub 正式 release 與發布者，使用 `prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。100 MiB 內、官方 SHA-256、單一有效簽章；不傳任意 URL、本機檔案或任意 shell。本人必須在手機撳通知下載，首次本人授權來源，Android 每次原生確認。切勿代按 Install／自動賦權、關閉 Play Protect 或繞過鎖屏。`dispatch_accepted` 是通知送達，`install-status` 只在匹配成功 callback 後確認；沒有結果不要重送。私人實機已驗證通知送達；最終安裝與公開重牌 APK 實機驗收仍未完成。
+只在本人當次明確要求安裝時查證官方 GitHub 正式 release 與發布者，使用 `prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。100 MiB 內、官方 SHA-256、單一有效簽章；不傳任意 URL、本機檔案或任意 shell。本人必須在手機撳通知下載，首次本人授權來源，Android 每次原生確認。切勿代按 Install／自動賦權、關閉 Play Protect 或繞過鎖屏。`dispatch_accepted` 是通知送達，`install-status` 只在匹配成功 callback 後確認；沒有結果不要重送。私人實機已驗證通知送達及本人確認 Panda 同版本重裝後的 Android 成功回報；公開重牌 APK 尚未獨立實機驗收。

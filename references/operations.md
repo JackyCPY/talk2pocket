@@ -35,4 +35,4 @@ PC 單次 broker 最長 45 秒，command TTL 30 秒，結果或超時即關閉�
 - 原版 Samsung 實機已驗證設定頁、Parked 啟動、音量調校及還原；媒體播放及實際落車斷線仍待實測。公開重品牌 APK 已完成編譯、簽章及單元測試，尚未獨立實機驗收。
 
 ## v0.8 APK 安裝請求
-只准於本人當次要求安裝，先核對 GitHub 發布者真係開發者；只接受正式公開 release 的 100 MiB 內單一 APK、官方 SHA-256。`python prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。手機在長期待命、已解鎖時收到五分鐘通知；本人撳開以下載，再由 Android 原生確認安裝。首次本人可選是否授權此來源。不要自動同意或繞過系統警告。可取消、Stop 或撤銷來源權限。PC 回報送達不是安裝成功。只用 `python paired_bridge.py send-standby install-status "<exact verified_descriptor>"` 核對匹配成功回報；未確認不可自行重送。私下新版已驗證送達，實際安裝回報未確認。公開獨立 APK 尚未實機測試。
+只准於本人當次要求安裝，先核對 GitHub 發布者真係開發者；只接受正式公開 release 的 100 MiB 內單一 APK、官方 SHA-256。`python prepare_apk_offer.py OWNER/REPO TAG RELEASE-ASSET.apk --send`。手機在長期待命、已解鎖時收到五分鐘通知；本人撳開以下載，再由 Android 原生確認安裝。首次本人可選是否授權此來源。不要自動同意或繞過系統警告。可取消、Stop 或撤銷來源權限。PC 回報送達不是安裝成功。只用 `python paired_bridge.py send-standby install-status "<exact verified_descriptor>"` 核對匹配成功回報；未確認不可自行重送。私人新版實機已驗證送達，並由本人確認 Panda 同版本重裝後，以獨立私網指令確認 Android 安裝成功回報。公開獨立 APK 尚未實機測試。

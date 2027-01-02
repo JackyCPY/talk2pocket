@@ -5,7 +5,7 @@
 
 Speak or type to an agent that already has authorised access to your Windows PC. Talk2Pocket can send a narrowly scoped request over your private Tailscale network to your Android companion, without keeping a USB cable connected or exposing a public control port.
 
-**Status:** v0.8.0-beta experimental preview. Private Samsung Fold / Android 17 testing confirmed installation of the companion, retained pairing and delivery of an APK offer. Final APK installation confirmation and the separately signed public APK real-device acceptance remain pending. See [release notes](RELEASE-NOTES.md).
+**Status:** v0.8.0-beta experimental preview. Private Samsung Fold / Android 17 testing confirmed installation of the companion, retained pairing delivery of a verified APK offer and the matching Android installation success callback after the owner confirmed a Panda 1.2.23 reinstall, with USB disconnected. The separately signed public APK real-device acceptance remains pending. See [release notes](RELEASE-NOTES.md).
 
 [繁體中文介紹](README.zh-HK.md) · [Agent skill](SKILL.md) · [Install & pair (English)](references/setup-en.md) · [安裝及配對（中文）](references/setup.md) · [Security](SECURITY.md)
 
