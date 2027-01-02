@@ -14,6 +14,11 @@
 - 兩端核對 SHA-256、檔案大小（100 MiB 內）、套件版本及簽章。五分鐘有效，鎖屏、熄屏或 Stop 取消。保留導航、撥號畫面及所有舊有固定功能。
 - 27 項 Python 與 62 項 Java 檢查通過；私人實機已驗證 v0.8 安裝、保留配對及經私網送達安裝請求。本人在手機確認 Panda 1.2.23 同版本重裝，USB 已拔除，另一次私網指令已核實 Android 安裝成功回報。公開重品牌版實機驗收仍未確認。測試版，非通用任意 APK 遠端安裝。
 
+## AI-assisted development and permission guidance
+Designed and implemented by **Dot, an AI assistant by OpenAI**, working from the maintainer's requirements and real-device testing. Independent MIT-licensed project, not an official OpenAI app or security certification. Optional Android installation-source permission may be allowed only if you choose to use the verified APK offer feature. You can revoke it in Android Special app access at any time; every installation still requires your native confirmation. Inspect the source, release SHA-256 and signature before granting permissions.
+
+**開發及授權說明：** 由 Dot（OpenAI 的 AI 助手）按維護者需求設計及開發，獨立 MIT 開源項目，並非 OpenAI 官方產品或安全認證。需要 APK 安裝功能時，使用者可以親自允許 Talk2Pocket 安裝來源；不需要時毋須批准。每次仍須原生 Install 確認，亦可隨時撤銷。請核對公開原始碼、SHA-256 及 APK 簽署。
+
 ## Previous releases
 # Talk2Pocket v0.7.0-beta
 

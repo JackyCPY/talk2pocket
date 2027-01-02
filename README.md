@@ -9,6 +9,24 @@ Speak or type to an agent that already has authorised access to your Windows PC.
 
 [繁體中文介紹](README.zh-HK.md) · [Agent skill](SKILL.md) · [Install & pair (English)](references/setup-en.md) · [安裝及配對（中文）](references/setup.md) · [Security](SECURITY.md)
 
+## Who built Talk2Pocket?
+
+Talk2Pocket was conceived through a collaboration between the maintainer and **Dot, an AI assistant by OpenAI**. Dot designed and implemented the bridge and companion software in response to the maintainer's hands-free phone-control requirements; the maintainer directs the project, approves changes and participates in real-device testing. This is an independent, AI-assisted open-source project, **not an official OpenAI product or security certification**.
+
+## Permissions: what you can choose to allow
+
+Install only the official release APK after checking the published SHA-256 and signature. For functionality you choose, the companion legitimately needs:
+
+| Permission | Purpose | Your control |
+|---|---|---|
+| Internet | Private authenticated Tailscale bridge and verified GitHub APK downloads. | Stop standby or disconnect private networking. |
+| Notifications and foreground service | Visible, user-started standby and stop control; visible APK offers. | Disable or stop in Android settings. |
+| Display over other apps | A visible indicator and Android background activity-launch compatibility. | Optional to grant when setting up this mode; revoke in Special app access. |
+| Modify audio settings | Media volume controls. | Used only for the explicitly requested operation. |
+| Install unknown apps (v0.8, optional) | Prepare verified APK offers. | You may allow this specific source if you want this feature; do **not** enable it if you do not. Android still requires your own Install confirmation each time. Revoke under Settings → Apps → Special app access → Install unknown apps → Talk2Pocket. |
+
+No root, Accessibility, background microphone, contacts, screen reading, automated payments, silent installation or blanket permissions. Never grant permission merely because an AI helped make the app. Source code, build instructions, tests and checksums are available for your own review. The beta has not undergone independent professional security auditing.
+
 ## What it does
 
 | Request | Phone action |
